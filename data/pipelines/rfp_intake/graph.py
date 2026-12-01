@@ -112,13 +112,22 @@ class SqliteCheckpointSaver(InMemorySaver):
                 "SELECT thread_id, storage_blob, writes_blob, blobs_blob FROM rfp_thread_checkpoints"
             ).fetchall()
         for thread_id, s_blob, w_blob, b_blob in rows:
-            thread_storage = self._decode_safe(s_blob)
+            try:
+                thread_storage = self._decode_safe(s_blob)
+                thread_writes = self._decode_safe(w_blob)
+                thread_blobs = self._decode_safe(b_blob)
+            except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+                logger.warning(
+                    "Omitiendo checkpoint legacy incompatible (no JSON seguro) para thread %s: %s",
+                    thread_id,
+                    exc,
+                )
+                continue
             for ns, cps in thread_storage.items():
                 self.storage[thread_id][ns] = {
                     cp_id: tuple(v) if isinstance(v, list) else v
                     for cp_id, v in cps.items()
                 }
-            thread_writes = self._decode_safe(w_blob)
             for k, v in thread_writes:
                 restored_writes = {
                     (tuple(wk) if isinstance(wk, list) else wk): (
@@ -127,7 +136,6 @@ class SqliteCheckpointSaver(InMemorySaver):
                     for wk, wv in v.items()
                 }
                 self.writes[tuple(k)] = restored_writes
-            thread_blobs = self._decode_safe(b_blob)
             for k, v in thread_blobs:
                 self.blobs[tuple(k)] = tuple(v) if isinstance(v, list) else v
 

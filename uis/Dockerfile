@@ -3,7 +3,7 @@ FROM node:20-alpine
 
 # Definimos el directorio de trabajo y creamos las carpetas con propietario 'node'
 WORKDIR /app
-RUN mkdir -p /app/website /app/backoffice && chown -R node:node /app
+RUN mkdir -p /app/website/.next /app/backoffice/.next && chown -R node:node /app
 
 # Copiamos SOLO los archivos de dependencias de ambas apps con propietario no-root
 COPY --chown=node:node website/package*.json ./website/

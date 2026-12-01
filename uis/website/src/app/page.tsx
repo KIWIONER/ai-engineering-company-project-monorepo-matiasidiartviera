@@ -10,8 +10,6 @@ export default function HomePage() {
   const [mounted, setMounted] = useState(false);
   const { isAuthenticated } = useAuth();
   const showAuthenticated = mounted && isAuthenticated;
-  const BACKOFFICE_URL =
-    process.env.NEXT_PUBLIC_BACKOFFICE_URL || "http://localhost:3001/knowledge";
 
   useEffect(() => {
     setMounted(true);
@@ -82,12 +80,6 @@ export default function HomePage() {
 
           {/* CTA Derecha */}
           <div className="hidden xl:flex shrink-0 items-center gap-2.5">
-            <a
-              href={BACKOFFICE_URL}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-slate-600/60 bg-slate-800/60 px-4 py-2 text-xs font-semibold tracking-wide text-slate-200 transition hover:border-emerald-400/50 hover:text-emerald-300"
-            >
-              Backoffice IA
-            </a>
             {showAuthenticated ? (
               <Link
                 href="/admin/panel"
@@ -165,13 +157,6 @@ export default function HomePage() {
                 </a>
               </li>
               <li className="pt-2 border-t border-emerald-500/20 flex flex-col gap-2">
-                <a
-                  href={BACKOFFICE_URL}
-                  className="block w-full rounded-xl border border-slate-600/60 bg-slate-800/60 py-2.5 text-center font-semibold text-slate-200 hover:border-emerald-400/50 hover:text-emerald-300"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Backoffice IA
-                </a>
                 <Link
                   href={showAuthenticated ? '/admin/panel' : '/login'}
                   className="block w-full rounded-xl bg-emerald-400 py-2.5 text-center font-semibold text-[#0a0d12]"

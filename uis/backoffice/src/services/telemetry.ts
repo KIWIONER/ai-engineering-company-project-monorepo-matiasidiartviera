@@ -107,9 +107,20 @@ class TelemetryService {
     this.queue = [];
 
     try {
+      const token =
+        typeof window !== 'undefined'
+          ? localStorage.getItem('access_token') || localStorage.getItem('token')
+          : null;
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+
       const response = await fetch(this.endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ events: batch })
       });
 
@@ -128,8 +139,8 @@ class TelemetryService {
           this.flushQueue(retries - 1, delay * 2);
         }, delay);
       } else {
-        // Fail Safe: Descartar lote si fallan los 3 intentos
-        console.error('[Telemetry] Lote descartado tras múltiples fallos de red.');
+        // Fail Safe: Descartar lote si fallan los 3 intentos (sin bloquear la UI en dev)
+        console.warn('[Telemetry] Lote descartado tras múltiples fallos de red.');
         this.isFlushing = false;
       }
     }

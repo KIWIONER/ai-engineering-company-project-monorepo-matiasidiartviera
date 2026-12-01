@@ -32,6 +32,7 @@ export function useSupportChatWS({
     const [reconnectAttempt, setReconnectAttempt] = useState(0);
 
     const wsRef = useRef<WebSocket | null>(null);
+    const httpFallbackRef = useRef<boolean>(false);
 
     const isGenerating = messages.some(
         (m) => m.role === "assistant" && m.status === "streaming"
@@ -56,7 +57,7 @@ export function useSupportChatWS({
             }
             const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
             const host = window.location.hostname || "127.0.0.1";
-            return `${protocol}//${host}:8000/agent/ws/${encodeURIComponent(
+            return `${protocol}//${host}:8080/agent/ws/${encodeURIComponent(
                 sessionId
             )}?token=${encodeURIComponent(token)}`;
         };
@@ -236,6 +237,23 @@ export function useSupportChatWS({
                     window.location.href = "/login";
                     return;
                 }
+                // Si el túnel WebSocket directo (:8080) no está accesible, activamos fallback HTTP (/backend-api/agent/query)
+                if (attempt >= 1) {
+                    httpFallbackRef.current = true;
+                    setConnectionStatus("connected");
+                    const token = localStorage.getItem("access_token") || "";
+                    fetch(`/backend-api/agent/sessions/${encodeURIComponent(sessionId)}`, {
+                        headers: token ? { Authorization: `Bearer ${token}` } : {},
+                    })
+                        .then((r) => (r.ok ? r.json() : null))
+                        .then((data) => {
+                            if (!isCancelled && data && Array.isArray(data.messages)) {
+                                setMessages(data.messages as ChatMessageItem[]);
+                            }
+                        })
+                        .catch(() => {});
+                    return;
+                }
                 scheduleReconnect();
             };
 
@@ -298,19 +316,21 @@ export function useSupportChatWS({
     );
 
     const sendMessage = useCallback(
-        (text: string) => {
+        async (text: string) => {
             const trimmed = text.trim();
             if (!trimmed) return;
 
             const ws = wsRef.current;
-            if (!ws || ws.readyState !== WebSocket.OPEN) return;
+            const useWs = ws && ws.readyState === WebSocket.OPEN;
+            if (!useWs && !httpFallbackRef.current) return;
 
-            if (isGenerating) {
+            if (useWs && isGenerating) {
                 interruptGeneration(trimmed);
                 return;
             }
 
             const now = new Date().toISOString();
+            const assistantMsgId = `local_assistant_${Date.now()}`;
             setMessages((prev) => [
                 ...prev,
                 {
@@ -322,7 +342,7 @@ export function useSupportChatWS({
                     created_at: now,
                 },
                 {
-                    message_id: `local_assistant_${Date.now()}`,
+                    message_id: assistantMsgId,
                     session_id: sessionId,
                     role: "assistant",
                     content: "",
@@ -331,15 +351,61 @@ export function useSupportChatWS({
                 },
             ]);
 
-            ws.send(
-                JSON.stringify({
-                    event: "user_message",
-                    data: {
-                        session_id: sessionId,
-                        text: trimmed,
+            if (useWs) {
+                ws.send(
+                    JSON.stringify({
+                        event: "user_message",
+                        data: {
+                            session_id: sessionId,
+                            text: trimmed,
+                        },
+                    })
+                );
+                return;
+            }
+
+            // Fallback HTTP vía proxy Next.js (/backend-api/agent/query)
+            try {
+                const token = localStorage.getItem("access_token") || "";
+                const res = await fetch("/backend-api/agent/query", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        ...(token ? { Authorization: `Bearer ${token}` } : {}),
                     },
-                })
-            );
+                    body: JSON.stringify({
+                        question: trimmed,
+                        thread_id: sessionId,
+                    }),
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                const data = (await res.json()) as { answer?: string };
+                setMessages((prev) =>
+                    prev.map((m) =>
+                        m.message_id === assistantMsgId
+                            ? {
+                                  ...m,
+                                  content: data.answer || "Sin respuesta del agente.",
+                                  status: "completed",
+                              }
+                            : m
+                    )
+                );
+            } catch {
+                setMessages((prev) =>
+                    prev.map((m) =>
+                        m.message_id === assistantMsgId
+                            ? {
+                                  ...m,
+                                  content: "Error al consultar al agente de soporte.",
+                                  status: "completed",
+                              }
+                            : m
+                    )
+                );
+            }
         },
         [sessionId, isGenerating, interruptGeneration]
     );

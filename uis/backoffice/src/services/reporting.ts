@@ -30,6 +30,49 @@ export interface PipelineStatusResponse {
   message?: string;
 }
 
+export interface AnnualSalesPoint {
+  year: string;
+  total_revenue_usd: number;
+  avg_monthly_revenue_usd: number;
+  avg_contracts: number;
+}
+
+export interface SalesOverviewResponse {
+  total_months: number;
+  date_range: string;
+  total_revenue_usd: number;
+  avg_monthly_revenue_usd: number;
+  growth_10y_pct: number;
+  latest_month: {
+    month: string;
+    year: string;
+    revenue_usd: number;
+    active_contracts: number;
+    avg_contract_value_usd: number;
+  };
+  annual_series: AnnualSalesPoint[];
+  forecast_series?: {
+    year: string;
+    total_revenue_usd: number;
+    is_forecast: boolean;
+  }[];
+  model_metrics: {
+    model_name: string;
+    train_period: string;
+    test_period: string;
+    test_rmse_usd: number;
+    test_mae_usd: number;
+    cv_r2: number;
+    test_avg_monthly_usd: number;
+  };
+  learning_curve?: {
+    months: number;
+    label: string;
+    train_rmse: number;
+    val_rmse: number;
+  }[];
+}
+
 class ReportingService {
   private getAuthHeaders(): HeadersInit {
     const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
@@ -103,6 +146,22 @@ class ReportingService {
 
     if (!res.ok) {
       throw new Error(`Error al disparar pipeline (${res.status})`);
+    }
+
+    return res.json();
+  }
+
+  /**
+   * Obtiene el análisis histórico de 10 años de ventas (2016-2025) y métricas del modelo ML
+   */
+  async getSalesOverview(): Promise<SalesOverviewResponse> {
+    const res = await fetch("/backend-api/reporting/sales-overview", {
+      method: "GET",
+      headers: this.getAuthHeaders(),
+    });
+
+    if (!res.ok) {
+      throw new Error(`Error al consultar histórico de ventas (${res.status})`);
     }
 
     return res.json();

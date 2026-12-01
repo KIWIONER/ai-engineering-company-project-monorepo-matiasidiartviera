@@ -39,7 +39,7 @@ export default function LoginPage() {
             login(response.data.access_token);
 
             // 5. Redirigimos al usuario a una zona privada (ej. su perfil)
-            router.push('/account/profile');
+            router.push('/admin/panel');
         } catch (err) {
             // 6. Manejo de Errores: Qué pasa si las credenciales son incorrectas
             if (axios.isAxiosError(err) && err.response?.status === 401) {
