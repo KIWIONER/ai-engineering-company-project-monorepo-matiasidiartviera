@@ -121,6 +121,30 @@ def query_agent(
         reason=str(final_state.get("guardrail_failure_type") or "completed"),
         args={"thread_id": active_thread, "trace": final_state.get("execution_trace", [])},
     )
+
+    # Persistir también en chat_session_manager para que las sesiones aparezcan en el historial
+    try:
+        uid = _extract_user_id(current_user)
+        channel = chat_session_manager.get_or_create_channel(
+            active_thread, user_id=uid
+        )
+        chat_session_manager.append_user_message(active_thread, payload.question)
+        answer_text = final_state.get("answer", "")
+        if answer_text:
+            from services.api.ws_chat_manager import ChatMessage
+            assistant_msg = ChatMessage(
+                message_id=f"msg_{uuid.uuid4().hex[:12]}",
+                session_id=active_thread,
+                role="assistant",
+                content=answer_text,
+                status="completed",
+                created_at=chat_session_manager._utc_now(),
+            )
+            channel.messages.append(assistant_msg)
+            chat_session_manager._persist_new_message(assistant_msg)
+    except Exception as persist_exc:
+        logger.warning(f"No se pudo persistir historial en chat_session_manager: {persist_exc}")
+
     return AgentQueryResponse(
         question=final_state.get("question", payload.question),
         answer=final_state.get("answer", ""),
@@ -335,6 +359,24 @@ def list_support_sessions(
     """Lista las sesiones de chat del usuario autenticado (aislamiento anti-IDOR)."""
     user_id = _extract_user_id(current_user)
     return {"sessions": chat_session_manager.list_sessions(user_id=user_id)}
+
+
+@router.get(
+    "/sessions/{session_id}",
+    status_code=status.HTTP_200_OK,
+    summary="Obtener historial de mensajes de una sesión propia",
+)
+def get_support_session_messages(
+    session_id: str,
+    current_user: dict[str, Any] = Depends(get_current_user),
+) -> dict[str, Any]:
+    """Devuelve los mensajes persistidos de una sesión si pertenece al usuario autenticado (anti-IDOR)."""
+    user_id = _extract_user_id(current_user)
+    channel = chat_session_manager.get_session(session_id)
+    if channel is None or (channel.user_id and channel.user_id != user_id):
+        return {"messages": []}
+    snapshot = chat_session_manager.build_snapshot_event(session_id)
+    return {"messages": snapshot.get("data", {}).get("messages", [])}
 
 
 @router.delete(
