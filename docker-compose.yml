@@ -53,7 +53,7 @@ services:
       - nexova-network
 
   flower:
-    image: mher/flower:2.0
+    image: mher/flower:2.2.0
     command: celery --broker=redis://redis:6379/0 flower --port=5555
     ports:
       - "127.0.0.1:5555:5555"
