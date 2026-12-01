@@ -16,6 +16,7 @@
 - **🎯 Qué defiendes:** Que no construiste por construir, sino para resolver cuellos de botella reales que frenaban el crecimiento de una empresa internacional. *(Recuerda: empieza directo por el problema, NO por tu nombre).*
 - **🔑 Palabras clave:** *Propuestas de 1 semana · Soporte 48h vs 24h · Nexova Solutions · Valencia y Miami · Trabajo manual*
 - **🛠️ Qué se hizo:** Analizar la operativa de una consultora de más de cien empleados donde selección, formación, ventas y soporte trabajaban aislados con hojas de cálculo, correos y documentos sueltos.
+
 - **🗣️ Guion:**
   > «Armar una sola propuesta comercial le costaba a Nexova una semana entera de correos cruzados, mientras su equipo de soporte tardaba 48 horas en resolver incidencias que tenían un compromiso firmado de 24.
   >
@@ -27,6 +28,7 @@
 - **🎯 Qué defiendes:** Que construiste una base empresarial sólida, centralizada y rápida antes de añadir inteligencia artificial.
 - **🔑 Palabras clave:** *Puerta única · Paneles internos · Tiempo real · Segundo plano · Cero bloqueos*
 - **🛠️ Qué se hizo:** Crear la web pública, el centro de mando interno para empleados con acceso seguro y un servidor central capaz de delegar las tareas pesadas a colas en segundo plano para mantener la pantalla siempre ágil.
+
 - **🗣️ Guion:**
   > «El primer paso fue construir los cimientos digitales de la empresa. Diseñé tanto su portal renovado como un panel de control interno para que los distintos equipos entraran de forma segura desde un único lugar. Detrás levanté un cerebro central pensado para no atascarse nunca: cuando alguien solicita un informe complejo o una tarea pesada, la plataforma no se queda congelada esperando; delega ese trabajo en segundo plano y avisa en tiempo real en cuanto termina.»
 
@@ -36,6 +38,7 @@
 - **🎯 Qué defiendes:** Que la inteligencia artificial necesita datos limpios, medibles y capacidad analítica para dar visibilidad a dirección.
 - **🔑 Palabras clave:** *Limpieza automática · Calidad del dato · Visibilidad en vivo · Histórico · Predicción de ventas*
 - **🛠️ Qué se hizo:** Automatizar la entrada y validación de datos operativos, medir los tiempos y el uso de la plataforma en directo, y entrenar un modelo predictivo sobre el histórico comercial.
+
 - **🗣️ Guion:**
   > «Con la base lista, puse orden en la información. Creé flujos automáticos que reciben datos crudos, filtran errores y registran métricas en vivo para saber qué ocurre en el negocio en cada momento. Además, aproveché el histórico comercial para entrenar un modelo predictivo capaz de proyectar las ventas futuras, cambiando decisiones basadas en intuición por datos reales.»
 
@@ -45,6 +48,7 @@
 - **🎯 Qué defiendes:** Cómo lograste que la IA conozca las reglas internas de la empresa sin inventar respuestas falsas.
 - **🔑 Palabras clave:** *Manuales vivos · Búsqueda por significado · Filtro de confianza · Rechazo honesto · Cero alucinaciones*
 - **🛠️ Qué se hizo:** Transformar los documentos estáticos de políticas, garantías y acuerdos de servicio en una memoria consultable por significado, imponiendo un umbral mínimo de certeza para responder.
+
 - **🗣️ Guion:**
   > «A partir de ahí ataqué el primer gran dolor operativo: la falta de información rápida en atención al cliente. Convertí todos los manuales internos, catálogos y acuerdos de servicio en una base de conocimiento inteligente que busca por significado y no solo por palabras sueltas. Lo más importante aquí fue el control de calidad: le impuse un filtro estricto de confianza para que, si la información no está respaldada en los documentos oficiales, el sistema reconozca honestamente que no tiene el dato en lugar de inventarlo.»
 
@@ -54,6 +58,7 @@
 - **🎯 Qué defiendes:** Que tu asistente no solo lee textos, sino que toma decisiones, consulta sistemas vivos de la empresa y protege la conversación.
 - **🔑 Palabras clave:** *Escudo de entrada · Decisión autónoma · Manuales vs. Tiempo real · Herramientas seguras · Memoria con permiso*
 - **🛠️ Qué se hizo:** Construir un agente conversacional en vivo que filtra mensajes peligrosos, elige por sí solo si consultar políticas o revisar tickets e inventario reales mediante conexiones autorizadas, y pide confirmación antes de recordar datos del usuario.
+
 - **🗣️ Guion:**
   > «Sobre esa base de conocimiento conecté un asistente de soporte en tiempo real. Cuando recibe una consulta, primero pasa por un escudo de seguridad y luego decide por sí mismo qué camino tomar: si le preguntan por una política, consulta los manuales oficiales; si le preguntan por una incidencia abierta o por el inventario, se conecta de forma segura a las herramientas vivas de la empresa para traer el dato actualizado, contando además con respuestas de respaldo si algún sistema externo falla. Incluso puede aprender y recordar contexto útil entre sesiones, pero siempre pidiendo permiso explícito al usuario.»
 
@@ -63,6 +68,7 @@
 - **🎯 Qué defiendes:** La joya del proyecto: coordinar varios departamentos a la vez con reglas comerciales estrictas y aprobación humana independiente.
 - **🔑 Palabras clave:** *Filtro de documentos · Moneda automática · Reglas de negocio · Árbitro de conflictos · Aprobación humana sin bloqueos*
 - **🛠️ Qué se hizo:** Automatizar el ciclo completo desde que entra una solicitud en PDF hasta el documento final: descarte de correo basura, detección de sede (euros o dólares), redacción y autoevaluación por departamento, detección automática de contradicciones entre áreas y pausa individual para firma de cada director.
+
 - **🗣️ Guion:**
   > «El paso más ambicioso fue automatizar las propuestas comerciales para clientes empresariales. Ahora, cuando sube un documento de solicitud, el sistema primero distingue si es una oportunidad real o si debe descartarla. Si es válida, detecta si el cliente está en España o Estados Unidos para fijar la moneda correcta y activa únicamente a los departamentos implicados: selección, formación o soporte. Cada área genera su borrador y pasa por un evaluador automático que exige cumplir nuestras garantías, plazos mínimos y niveles de servicio. Después entra una pieza clave que diseñé: un árbitro automático que revisa que un departamento no contradiga a otro —por ejemplo, impidiendo prometer formación antes de haber contratado al equipo— y pausa cada sección por separado para que cada responsable humano apruebe o corrija su parte sin frenar a los demás, hasta ensamblar la propuesta definitiva.»
 
@@ -72,6 +78,7 @@
 - **🎯 Qué defiendes:** Tu mentalidad de ingeniero de producción: un sistema potente que maneja datos privados y acciones automatizadas tiene que estar blindado.
 - **🔑 Palabras clave:** *Auditoría integral · Permisos por propietario · Protección frente a manipulación · Red aislada · Listo para producción*
 - **🛠️ Qué se hizo:** Auditar y endurecer toda la plataforma (interfaces, servidor, inteligencia artificial e infraestructura) cerrando accesos indebidos entre usuarios, protegiendo las herramientas frente a abusos y aislando las bases de datos del exterior.
+
 - **🗣️ Guion:**
   > «Por último, cerré el proyecto llevándolo a un estándar profesional de ciberseguridad. Audité toda la plataforma de extremo a extremo: aseguré que cada usuario solo pueda ver o tocar lo que realmente le pertenece, protegí a los asistentes frente a intentos de engaño o manipulación, blindé el guardado de estados internos y aislé las bases de datos dentro de una red privada. Así conseguí que todas las piezas —interfaces, datos, predicción, asistentes y control humano— funcionen unidas como un sistema real, seguro y listo para operar en producción.»
 
@@ -84,6 +91,7 @@
   1. ¿Cuál fue el problema más duro y cómo lo resolviste?
   2. ¿Qué decisión de diseño (*trade-off*) tomaste y por qué?
   3. ¿De qué estás más orgulloso en cómo lo construiste?
+  
 - **🗣️ Guion:**
   > - **El reto más duro:** «El problema más complejo que encontré fue lograr que varios directores pudieran revisar y aprobar su parte de una misma propuesta comercial al mismo tiempo, sin bloquearse unos a otros ni perder el progreso si el sistema se reiniciaba. Lo resolví aislando el estado de cada departamento en carriles independientes y guardando cada avance de forma segura.»
   > - **La decisión de diseño (*trade-off*):** «Como decisión clave de diseño, **elegí usar un árbitro con reglas de negocio fijas en vez de dejar que varios asistentes conversaran libremente entre sí**, porque cuando hay contratos reales de por medio —con monedas, plazos mínimos y acuerdos de servicio— necesitas certeza total y cero margen de improvisación.»

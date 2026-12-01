@@ -9,15 +9,22 @@ services:
       - ./services:/app/services
       - ./scripts:/app/scripts
       - ./packages:/app/packages
+      - ./data:/app/data
+      - ./mcps:/app/mcps
+      - ./docs:/app/docs
     environment:
       # Comunicación interna entre contenedores por nombre de servicio en nexova-network
       - REDIS_URL=redis://redis:6379/0
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - QDRANT_URL=http://qdrant:6333
+      - FASTEMBED_CACHE_PATH=/tmp/fastembed_cache
+      - HF_HOME=/tmp/huggingface
     env_file:
       - .env
     depends_on:
       - redis
+      - qdrant
     networks:
       - nexova-network
 
@@ -36,6 +43,8 @@ services:
       - /app/website/.next
       - /app/backoffice/node_modules
       - /app/backoffice/.next
+    environment:
+      - BACKEND_URL=http://backend:8000
     env_file:
       - .env
     depends_on:

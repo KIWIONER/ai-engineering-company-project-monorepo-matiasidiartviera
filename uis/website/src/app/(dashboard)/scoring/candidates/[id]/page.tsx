@@ -79,7 +79,12 @@ export default function CandidateExpedientePage({ params }: PageProps) {
   }
 
   const score = candidate.score_ia ?? 0;
-  const resumeLink = candidate.resume_url || candidate.resume;
+  const rawResumeLink = candidate.resume_url || candidate.resume;
+  const isPlaceholderResume =
+    !rawResumeLink || rawResumeLink.includes('nexova-storage.com');
+  const resumeLink = isPlaceholderResume
+    ? `/scoring/candidates/${candidate.id}/cv`
+    : rawResumeLink;
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-12">
@@ -166,7 +171,14 @@ export default function CandidateExpedientePage({ params }: PageProps) {
                   LinkedIn &rarr;
                 </a>
               ) : null}
-              {resumeLink ? (
+              {isPlaceholderResume ? (
+                <Link
+                  href={resumeLink}
+                  className="text-amber-900 hover:underline"
+                >
+                  CV / Resume &rarr;
+                </Link>
+              ) : (
                 <a
                   href={resumeLink}
                   target="_blank"
@@ -175,7 +187,7 @@ export default function CandidateExpedientePage({ params }: PageProps) {
                 >
                   CV / Resume &rarr;
                 </a>
-              ) : null}
+              )}
               {!candidate.linkedin && !resumeLink && (
                 <span className="text-slate-600">Sin enlaces</span>
               )}

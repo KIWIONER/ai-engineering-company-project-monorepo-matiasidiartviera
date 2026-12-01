@@ -56,7 +56,7 @@ export function useSupportChatWS({
             }
             const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
             const host = window.location.hostname || "127.0.0.1";
-            return `${protocol}//${host}:8000/agent/ws/${encodeURIComponent(
+            return `${protocol}//${host}:8080/agent/ws/${encodeURIComponent(
                 sessionId
             )}?token=${encodeURIComponent(token)}`;
         };
