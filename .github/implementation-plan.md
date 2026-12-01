@@ -114,3 +114,5 @@ El reconocimiento base (`bash skills/security-audit-suite/scripts/quick_security
   - Implementado `_is_chunk_authorized(...)` en `data/pipelines/rag.py` conectado a `POST /knowledge/query` con `role`, `department` y `tenant_id` (y saneado el error HTTP 500).
   - Añadidos tests de dos tenants en `tests/test_owasp_security_audit.py` (`43 passed` en `test_owasp_security_audit.py` + `test_mcp_server.py` + `test_rag.py` + `test_agent_guardrails.py`).
   - Aplicado hardening real en VPS `bc-vps-238` (`104.248.36.5`) y adjuntadas las salidas Antes/Después en `docs/security/auditory-owasp-10/owasp-top10-audit-report.md` (§3.2).
+
+

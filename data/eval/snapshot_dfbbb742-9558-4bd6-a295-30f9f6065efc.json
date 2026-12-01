@@ -1,0 +1,33 @@
+{
+  "run_id": "dfbbb742-9558-4bd6-a295-30f9f6065efc",
+  "timestamp": "2026-11-22T11:39:15.845380+00:00",
+  "kpis": [
+    {
+      "window_date": "2025-01-15",
+      "window_granularity": "daily",
+      "department": "customer_support",
+      "metric_name": "mttr_hours",
+      "metric_value": 0.0,
+      "target_value": 24.0,
+      "sla_status": "ON_TRACK"
+    },
+    {
+      "window_date": "2025-01-15",
+      "window_granularity": "daily",
+      "department": "customer_support",
+      "metric_name": "chatbot_automation_rate",
+      "metric_value": 0.0,
+      "target_value": 40.0,
+      "sla_status": "ON_TRACK"
+    },
+    {
+      "window_date": "2025-01-15",
+      "window_granularity": "daily",
+      "department": "talent_acquisition",
+      "metric_name": "cvs_ai_scored_count",
+      "metric_value": 0.0,
+      "target_value": 50.0,
+      "sla_status": "AT_RISK"
+    }
+  ]
+}

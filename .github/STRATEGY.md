@@ -1,66 +1,228 @@
-# Auditoría y Corrección de Vulnerabilidades Web (OWASP Top 10)
+# Entrega final — Vídeo del proyecto final: pitch de IA en 5 minutos
 
-Antes de empezar: Lee tu [empresa-BRIEFING.md](https://github.com/4GeeksAcademy/ai-engineering-syllabus/tree/main/content/contexts/cybersecurity-analysis) antes de escribir código — te recuerda qué aplicaciones y servicios forman parte de tu monorepo y qué categorías OWASP importan más para tu sistema agéntico.
+By [@marcogonzalo](https://github.com/marcogonzalo) and [other contributors](https://github.com/4GeeksAcademy/ai-engineering-company-project-monorepo/graphs/contributors) at [4Geeks Academy](https://4geeks.com/)
+
+[build by developers](https://4geeks.com/) · [4Geeks Academy](https://x.com/4geeksacademy)
+
+These instructions are [available in English](https://learn.4geeks.com/es/main-cohort/spain-aie-pt-3/syllabus/ai-engineering-project-delivery/project/README.md).
+
+> **Antes de empezar:** Lee tu [company-BRIEFING.md](https://github.com/4GeeksAcademy/ai-engineering-syllabus/tree/main/content/contexts) y confirma que el sistema que construiste arranca de verdad. Este vídeo es el cierre de ese trabajo.
+
+Este proyecto es un reflejo de las habilidades, creatividad y mentalidad de resolución de problemas que desarrollaste a lo largo del programa. 😀 Disfrútalo y siéntete orgulloso de lo que lograste construir.
+
+---
 
 ## 🎯 Tu reto
-📌 Estás construyendo sobre tu copia del [monorepo](https://github.com/4GeeksAcademy/ai-engineering-company-project-monorepo) de la empresa seleccionada al inicio del curso — no en un repositorio nuevo.
 
-Las aplicaciones de la compañía — frontend, backend, y el sistema agéntico — nunca pasaron una auditoría formal de seguridad web. Corren con configuración por defecto en varios puntos: acceso directo como root, puertos abiertos que nadie recuerda por qué están abiertos, y ninguna revisión sistemática de las vulnerabilidades más comunes que expone cualquier aplicación conectada a internet.
+> 📌 Estás construyendo sobre tu copia del [monorepo](https://github.com/4GeeksAcademy/ai-engineering-company-project-monorepo) de la empresa seleccionada al inicio del curso — no en un repositorio nuevo.
 
-Ha llegado un ticket de seguridad: antes de que cualquier aplicación de la compañía reciba más tráfico real, necesita pasar una auditoría basada en el OWASP Top 10. El brief de tu tech lead es claro: no basta con listar los hallazgos, cada vulnerabilidad crítica identificada debe quedar corregida y verificable antes del sign-off.
+Enhorabuena — llegaste a la etapa final del programa de Ingeniería de IA. En este proyecto grabas un vídeo de presentación de 5 minutos que muestra la solución de IA que construiste, el problema que resuelve y las decisiones de ingeniería detrás. Te presentas a cámara, usando grabaciones de pantalla, demos y visuales siempre que ayuden a explicar el trabajo.
 
-> **De:** Tech Lead **Para:** Squad de Ingeniería  
-> **Contexto:** Nuestras aplicaciones nunca pasaron una auditoría formal de seguridad web. Tenemos APIs, frontends, y un sistema agéntico corriendo con configuración por defecto en varios puntos.  
-> **Qué necesito:** Un endurecimiento básico del servidor (acceso SSH, usuario no-root, permisos de carpetas, firewall) y una auditoría completa contra el OWASP Top 10, con las vulnerabilidades críticas corregidas — incluyendo las que son específicas de tu sistema agéntico.  
-> **Acceptance criteria:** El servidor no permite login directo como root; existe un firewall con solo los puertos necesarios abiertos; cada categoría del OWASP Top 10 fue evaluada explícitamente contra tu aplicación, con hallazgo (aplica / no aplica) y evidencia; toda vulnerabilidad marcada como crítica está corregida y demostrada.
+El vídeo te sirve de dos maneras:
 
----
+- **Preparación profesional.** Explicar un proyecto técnico con claridad, a cámara, con límite de tiempo, es exactamente lo que pasa en entrevistas técnicas, revisiones de portfolio y conversaciones con empleadores. Este vídeo es un ensayo de todo eso.
+- **Pieza de portfolio.** Cuando termines, tendrás una demo pulida y compartible de tu trabajo — enlázala en LinkedIn, inclúyela en candidaturas o envíasela a recruiters. Un pitch grabado de 5 minutos es una pregunta de entrevista ya respondida.
 
-> 🔀 **PR aprobado → haz merge a `main`.** Si no, la funcionalidad no se despliega y tu siguiente rama parte de código desactualizado, lo que acaba en conflictos de merge.
+Vídeos seleccionados (o fragmentos) pueden aparecer en público por 4Geeks — web, redes y materiales para futuros estudiantes — como showcases de proyectos e historias de egresados. Al entregar el vídeo te pedirán firmar una cesión de imagen breve. Si prefieres que el vídeo quede privado para tu cohorte, dímelo a tu instructor — no afecta tu nota ni la graduación.
 
----
-
-## 🌱 Cómo Empezar el Proyecto
-1. Haz un `git pull` de tu fork del monorepo y crea una rama nueva para este trabajo: `git switch -c feature/owasp-top10-audit`.
-2. Revisa cómo accedes actualmente a tu servidor: ¿usas el usuario root para todo? ¿qué puertos están expuestos?
-3. Familiarízate con las 10 categorías del OWASP Top 10 antes de auditar — no las adivines mientras revisas código.
-4. Antes de corregir nada, documenta el estado actual: es tu línea base para demostrar la mejora.
+Esto no es un recorrido del temario. No narres semanas ni tickets. Vende el producto. Un hiring manager inteligente que no es ingeniero tiene que entender el valor en una sola sentada.
 
 ---
 
-## 💻 Qué Necesitas Hacer
+## Brief — Handoff final de Talent y el equipo académico
 
-### Endurecimiento del servidor
-- [ ] Crea un usuario de acceso dedicado (no root) para las tareas operativas del día a día.
-- [ ] Restringe o deshabilita el acceso SSH directo como root.
-- [ ] Define permisos explícitos de carpetas para separar código, logs, y archivos de configuración sensibles.
-- [ ] Configura un firewall que solo permita los puertos estrictamente necesarios para que tu aplicación funcione.
+Necesitamos una demo lista para cliente del sistema, no una presentación de estudiante sobre el curso.
 
-### Auditoría OWASP Top 10
-- [ ] Evalúa cada una de las 10 categorías del OWASP Top 10 contra tu backend, tu frontend, y tu sistema agéntico por separado.
-- [ ] Para cada categoría, documenta si aplica o no a tu sistema, con la evidencia concreta (endpoint, archivo, línea de código) que sustenta tu conclusión.
-- [ ] Presta especial atención a las categorías que interactúan con tu sistema agéntico: control de acceso roto (¿puede un usuario invocar una herramienta que no le corresponde?), fallas criptográficas (¿cómo se almacenan tus API keys?), y configuración de seguridad incorrecta (¿tu agente corre con más permisos de los necesarios?).
+- Abre con el problema o el resultado en una frase — no con tu nombre. Después preséntate, el nombre del proyecto, el proceso que automatizaste y una línea de qué construiste.
+- Lleva a un hiring manager por el flujo en vivo. Haz zoom en lo que importa. Habla como ingeniero: nombra un problema duro, el trade-off que elegiste y por qué. *“Tuve que subir la precisión del retrieval, así que probé tres modelos de embeddings y me pasé a X”* gana a *“aprendí cómo funcionan los embeddings”*.
+- Cierra a cámara con las tres preguntas de Q&A exactamente como están escritas. Frases completas que incluyan la pregunta. Dos segundos enteros de silencio antes y después de cada respuesta — edición necesita un corte limpio.
 
-### Corrección
-- [ ] Corrige todas las vulnerabilidades marcadas como críticas en tu auditoría.
-- [ ] Para cada corrección, deja evidencia reproducible (un test, un screenshot del escaneo, o un comando que demuestre el antes/después).
+**Criterios de aceptación:** ~5 minutos, horizontal, audible, demo de tu sistema de empresa, las cinco secciones presentes, Q&A usable como clips independientes, archivos nombrados y empaquetados como se indica, entregados como enlace de carpeta permanente de Google Drive, Microsoft OneDrive o similar.
 
-> ⚠️ **IMPORTANTE:** Revisa tu `empresa-BRIEFING.md` para confirmar qué aplicaciones y servicios de tu monorepo deben incluirse en el alcance de la auditoría.
+— *Head of Talent, con sign-off de tu tech lead*
 
 ---
 
-## ✅ Qué Vamos a Evaluar
-- [ ] El servidor no permite acceso SSH directo como root.
-- [ ] Existe un usuario dedicado no-root para tareas operativas, con permisos de carpetas explícitos.
-- [ ] El firewall solo expone los puertos estrictamente necesarios; el resto están cerrados.
-- [ ] Las 10 categorías del OWASP Top 10 fueron evaluadas explícitamente, con hallazgo y evidencia por categoría.
-- [ ] El sistema agéntico fue auditado como un componente propio, no asumido como "ya seguro" por estar cubierto en el backend.
-- [ ] Toda vulnerabilidad marcada como crítica está corregida, con evidencia reproducible del antes y el después.
+Antes de grabar, sigue la **Lista de calidad de grabación** en *Qué debes hacer*. Luz, audio y encuadre deciden si el pitch se ve profesional.
+
+### Consejos de presentación
+
+- Habla natural — no leas palabra por palabra
+- Practica en voz alta al menos dos veces antes de grabar
+- Céntrate en la historia detrás de tu proyecto
+- Explica los conceptos con claridad, incluso para alguien que no es técnico
+- Muestra tu personalidad y tu pasión por lo que construiste
+- No tiene que ser perfecto — tiene que ser tú, explicando trabajo real con claridad
+
+El objetivo no es solo mostrar lo que creaste, sino demostrar que sabes comunicar el valor de una solución de IA — la skill que te contrata.
+
+> 🔀 PR aprobado → haz merge a `main`. Si no, la funcionalidad no se despliega y tu siguiente rama parte de código desactualizado, lo que acaba en conflictos de merge.
 
 ---
 
-## 📦 Cómo Entregar
-1. Haz commit y push de tu rama.
-2. Abre un Pull Request hacia tu propio fork del monorepo, incluyendo el informe de auditoría OWASP Top 10 como archivo markdown dentro de tu carpeta de entrega.
-3. En la descripción del PR, enlaza la evidencia de al menos dos correcciones críticas.
-4. Solicita revisión a tu tech lead antes del sign-off final.
+## 🌱 Cómo iniciar el proyecto
+
+1. Grabas el sistema que ya vive en el monorepo de tu empresa. No clones una plantilla nueva.
+2. Confirma que la aplicación que vas a grabar está en marcha (local o desplegada). Arranca la demo en frío una vez antes de grabar para no depurar a cámara.
+3. Esboza las cinco secciones con tiempos. Practica la charla completa en voz alta al menos dos veces.
+4. Graba en horizontal, siguiendo la Lista de calidad de grabación en *Qué debes hacer*.
+5. Exporta el MP4, escribe el archivo de descripción de 1–2 frases y añade la cesión firmada.
+6. Sube los tres archivos a una carpeta de Google Drive, Microsoft OneDrive o similar y copia un enlace compartible permanente (ver *Cómo entregar*).
+
+---
+
+## 💻 Qué debes hacer
+
+> ⚠️ IMPORTANTE: Los nombres de campos, entidades, KPIs y el flujo que demuestras deben coincidir con tu `BRIEFING.md`. Una demo genérica que ignore la empresa que has estado construyendo no se aceptará.
+
+### Lista de calidad de grabación
+
+- [ ] Vídeo horizontal (landscape) — nada de vídeo vertical
+- [ ] Buena luz — encara una ventana o una lámpara; no te sientes con una luz fuerte a tu espalda
+- [ ] Audio limpio — micro de auriculares; no el micro del portátil desde el otro lado de la habitación. Sitio silencioso
+- [ ] Grabaciones de pantalla a resolución completa, con zoom en las partes que importan
+- [ ] Miras a la cámara durante la introducción y durante toda la sección de Q&A (durante la demo, mirar la pantalla está bien)
+
+### Estructura del vídeo
+
+Quédate cerca de **5 minutos**. Usa esta estructura.
+
+#### 1. 🪝 Introducción — abre con un gancho (30 segundos)
+
+No empieces con tu nombre. Empieza con el problema o el resultado, en una frase — después preséntate.
+
+> *"Los restaurantes en Miami pierden unas 4 horas a la semana contestando las mismas preguntas de WhatsApp. Soy Ana, y construí un agente de IA que las responde solo."*
+
+Después cubre, breve:
+
+- Tu nombre (y background, si es relevante)
+- El nombre de tu proyecto
+- El negocio o proceso que automatizaste
+- Un resumen de una línea de lo que construiste
+
+- [ ] La primera frase es el problema o el resultado — no tu nombre
+- [ ] Después cubres tu nombre (y background si es relevante), el nombre del proyecto, el negocio o proceso que automatizaste y un resumen de una línea de lo que construiste
+
+#### 2. 🔥 El problema y la oportunidad (45 segundos – 1 minuto)
+
+Explica el problema que aborda tu solución de IA:
+
+- ¿Qué reto o ineficiencia identificaste?
+- ¿Quién vive este problema?
+- ¿Por qué resolverlo tiene valor?
+
+- [ ] Nombras el reto o la ineficiencia, quién la vive y por qué resolverla tiene valor
+
+#### 3. 🤖 Tu solución de IA (2 minutos)
+
+Este es el núcleo de la presentación. Explica:
+
+- ¿Qué construiste?
+- ¿Cómo funciona?
+- ¿Qué tecnologías, tools o conceptos de IA usaste?
+- ¿Qué hace útil tu solución?
+
+Incluye una demostración:
+
+- Muestra la aplicación funcionando
+- Recorre el flujo de trabajo
+- Explica la experiencia de usuario
+
+Céntrate en comunicar el valor, no solo el detalle técnico. Imagina que quien mira es un hiring manager inteligente que no es ingeniero.
+
+- [ ] Explicas qué construiste, cómo funciona, qué tecnologías / tools / conceptos de IA usaste y qué hace útil la solución — en un lenguaje que un hiring manager no ingeniero pueda seguir
+- [ ] Incluyes una demostración: la aplicación funcionando, el flujo y la experiencia de usuario (no solo diapositivas de arquitectura)
+
+#### 4. 👷 Decisiones de ingeniería y retos (45 segundos)
+
+Todo proyecto real tiene trade-offs y obstáculos. Muestra cómo piensas como ingeniero:
+
+- ¿Cuál fue el problema técnico más duro que te encontraste — y cómo lo resolviste?
+- ¿Qué trade-off o decisión de diseño tomaste, y por qué? (p. ej. *"elegí X en vez de Y porque..."*)
+- ¿De qué estás más orgulloso en cómo lo construiste?
+
+Habla como ingeniero, no como estudiante. En vez de *"aprendí cómo funcionan los embeddings"*, di *"tuve que subir la precisión del retrieval, así que probé tres modelos de embeddings y me pasé a X"*. Lo primero suena a deberes; lo segundo suena a una decisión de hiring.
+
+- [ ] Nombras el problema técnico más duro que te encontraste y cómo lo resolviste
+- [ ] Enuncias un trade-off o decisión de diseño con la forma *"elegí X en vez de Y porque..."*
+- [ ] Dices de qué estás más orgulloso en cómo lo construiste — como decisión de ingeniería, no como reflexión del curso
+
+#### 5. 🗣️ Tu historia 4Geeks — cierre Q&A (30–45 segundos)
+
+Cierra el vídeo respondiendo las tres preguntas de abajo, hablando directo a la cámara. Respóndelas exactamente como están escritas — esta sección puede editarse en vídeos tipo Q&A junto a las respuestas de tus compañeros, así que la consistencia importa.
+
+Reglas de grabación de esta sección:
+
+1. Responde en frases completas que incluyan la pregunta. La respuesta tiene que entenderse sola.
+   - ❌ *"El tiempo, supongo."*
+   - ✅ *"Lo que estuvo a punto de detenerme fue mi trabajo a tiempo completo: no creía que me iban a alcanzar las horas."*
+2. Pausa **2 segundos enteros** antes y después de cada respuesta. Eso da a edición un punto de corte limpio.
+3. Mira directamente al objetivo durante toda esta sección.
+
+Las preguntas (responde las tres):
+
+1. ¿Qué te hizo decidirte a estudiar Ingeniería de IA — y qué estuvo a punto de detenerte?
+2. ¿Hubo un momento, un proyecto o una persona durante el programa en el que todo encajó de verdad?
+3. ¿Qué le dirías a alguien que está indeciso sobre unirse a 4Geeks?
+
+- [ ] Respondes las tres preguntas exactamente como están escritas, en frases completas que incluyen la pregunta
+- [ ] Pausas 2 segundos enteros antes y después de cada respuesta
+- [ ] Miras directamente al objetivo durante toda esta sección
+
+---
+
+## ✅ Qué vamos a evaluar
+
+- [ ] El vídeo dura aproximadamente 5 minutos, es horizontal, y se ve y se oye a quien presenta
+- [ ] El gancho de apertura es un problema o un resultado, no una intro que empieza por el nombre
+- [ ] El problema, a quién afecta y por qué importa quedan dichos antes de la demo
+- [ ] La demo en vivo muestra el flujo *de esta empresa*, no una app genérica sin relación
+- [ ] Las tecnologías de IA se nombran al servicio del valor, no como un listado de tools
+- [ ] Hay al menos un trade-off real de ingeniería (*"X en vez de Y porque..."*)
+- [ ] El Q&A incluye las tres preguntas, en frases completas que incluyen la pregunta, con pausas usables, mirando a cámara
+- [ ] El archivo es MP4, 1080p si es posible, con nombre `FirstnameLastname-ProjectName.mp4`
+- [ ] Está el archivo de descripción escrita de 1–2 frases
+- [ ] Está la cesión de imagen firmada (o un opt-out explícito solo para la cohorte)
+- [ ] La entrega es un enlace **permanente** de Google Drive, Microsoft OneDrive o similar que abre la carpeta y todos los archivos requeridos sin un muro de "pedir acceso" para el instructor
+
+> **Nota:** No se exige edición cinematográfica, música ni motion graphics. La claridad de la historia y una demo que funciona ganan al barniz.
+
+---
+
+## 📦 Cómo entregar
+
+**Fecha:** la fija tu instructor — en general **una semana antes del Graduation Day**.
+
+La entrega es un **enlace de carpeta permanente** de **Google Drive, Microsoft OneDrive** u otro host similar. Los vídeos del capstone suelen superar el límite de tamaño de GitHub — **no** entregues el MP4 por GitHub, un PR ni un adjunto de email. **No** uses enlaces temporales o con fecha de caducidad.
+
+### Archivos requeridos
+
+Pon **todos** estos archivos en **una** carpeta de Google Drive, Microsoft OneDrive o similar:
+
+| Archivo | Especificación |
+| :--- | :--- |
+| `FirstnameLastname-ProjectName.mp4` | **MP4** preferido, **1080p** si es posible, **~5 minutos**, horizontal. Sin espacios en el basename si la plataforma los rompe. |
+| `FirstnameLastname-ProjectName-description.txt` | Descripción escrita de **1–2 frases** (texto plano o `.md`). |
+| `FirstnameLastname-media-release.pdf` | Cesión de imagen **firmada** (PDF o `.jpg` / `.png`). Opt-out de aparecer en público: sube el formulario con el opt-out marcado, o un `FirstnameLastname-media-release.txt` de una línea que diga que el vídeo queda solo para la cohorte. Optar por no aparecer **no** afecta la nota. |
+
+- [ ] La carpeta tiene los tres archivos de arriba, con los nombres exactos
+- [ ] Carpeta compartida para que **cualquiera con el enlace pueda ver** (o explícitamente con el email de tu instructor)
+- [ ] ⚠️ Obtienes la URL desde **Compartir → Copiar enlace** (no desde la barra de dirección del navegador)
+- [ ] ⚠️ El enlace es **permanente** (sin caducidad / "acceso temporal") — los enlaces temporales fallan la revisión cuando mueren
+- [ ] El enlace abre en una ventana privada o sin tu sesión
+- [ ] Entregas **esa URL de carpeta** en el campo de la assignment del LMS que nombre tu instructor.
+
+---
+
+## 🎉 Graduation Day — GeekTalk
+
+En la clase final celebramos viendo juntos los vídeos de proyecto. Tendrás la oportunidad de:
+
+- Presentar tu trabajo
+- Preguntar y dar feedback a tus compañeros
+- Celebrar el cierre del programa
+- Escuchar a invitados e profesionales del sector
+
+Este proyecto refleja las skills, la creatividad y la forma de resolver problemas que desarrollaste a lo largo del programa. Pásatelo bien, y siéntete orgulloso de lo que construiste.
+
+Recuerda añadir el enlace permanente de la carpeta de Google Drive, Microsoft OneDrive o similar al README del **monorepo de tu empresa** para que potenciales contratadores puedan encontrar y ver tu vídeo desde tu repo de portfolio.

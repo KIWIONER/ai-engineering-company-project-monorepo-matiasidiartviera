@@ -1,0 +1,16 @@
+{
+  "memories": {},
+  "pending": {},
+  "audit": [
+    {
+      "audit_id": "000158d9-60d2-4e31-b3fe-db966f447b44",
+      "thread_id": "chat_9bc102c0",
+      "proposal_id": "b1258c88-8e3d-499f-a9ec-9ddcc8c49110",
+      "proposed_fact": "Recuerda que los tickets urgentes de clientes premium deben escalar directo a un agente senior.",
+      "final_fact": null,
+      "decision": "ambiguous_or_unrelated",
+      "source_message": "Sí, confírmalo y guárdalo.",
+      "timestamp": "2026-11-21T23:14:53.566767+00:00"
+    }
+  ]
+}
