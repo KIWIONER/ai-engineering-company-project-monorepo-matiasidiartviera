@@ -5,6 +5,15 @@
 const TICKETS_STORAGE_KEY = "nexova_support_tickets_v3";
 let activeTicketId = null;
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 const seedTickets = [
   {
     ticket_id: "TK-240601",
@@ -249,11 +258,10 @@ function severityClasses(level, status) {
  */
 function createMessageBubble(text, role) {
   const bubble = document.createElement("article");
-  bubble.className = `max-w-[85%] rounded-xl px-3 py-2 text-sm leading-6 shadow-sm ${
-    role === "user"
-      ? "ml-auto bg-blue-900 text-white"
-      : "mr-auto border border-slate-200 bg-white text-slate-800"
-  }`;
+  bubble.className = `max-w-[85%] rounded-xl px-3 py-2 text-sm leading-6 shadow-sm ${role === "user"
+    ? "ml-auto bg-blue-900 text-white"
+    : "mr-auto border border-slate-200 bg-white text-slate-800"
+    }`;
   bubble.textContent = text;
   return bubble;
 }
@@ -477,7 +485,7 @@ function createTicketCard(ticket) {
         "div",
         {},
         createEl("p", { className: "text-[10px] font-bold uppercase tracking-wider text-blue-700" }, ticket.ticket_id),
-        createEl("h3", { className: "text-sm font-semibold text-slate-900 leading-tight mt-0.5" }, ticket.cliente_info.nombre)
+        createEl("h3", { className: "text-sm font-semibold text-slate-900 leading-tight mt-0.5" }, ticket.cliente_info?.nombre || "")
       )
     ),
     createEl(
@@ -511,7 +519,7 @@ function createTicketCard(ticket) {
         className: "flex items-center justify-between sm:w-[180px] sm:justify-end gap-4 sm:gap-5 cursor-pointer",
         "data-ticket-trigger": ticket.ticket_id,
       },
-      createEl("p", { className: "text-xs text-slate-500 whitespace-nowrap" }, ticket.fecha.split(" ")[0]),
+      createEl("p", { className: "text-xs text-slate-500 whitespace-nowrap" }, (ticket.fecha || "").split(" ")[0]),
       createEl(
         "span",
         {
@@ -570,7 +578,7 @@ function bindTicketAssignees() {
       const newAssignee = e.target.value;
       const tickets = readTickets();
       const index = tickets.findIndex((t) => t.ticket_id === ticketId);
-      
+
       if (index > -1) {
         tickets[index].asignado_a = newAssignee;
         writeTickets(tickets);
@@ -643,13 +651,12 @@ function renderTicketDetail(ticket) {
   } else {
     ticket.historial_transcripcion.forEach((row) => {
       const item = document.createElement("article");
-      item.className = `rounded-md px-3 py-2 text-sm ${
-        row.role === "agent"
-          ? "ml-auto max-w-[90%] bg-blue-900 text-white"
-          : row.role === "user"
-            ? "mr-auto max-w-[90%] border border-slate-200 bg-white text-slate-800"
-            : "mr-auto max-w-[90%] border border-blue-200 bg-blue-50 text-blue-900"
-      }`;
+      item.className = `rounded-md px-3 py-2 text-sm ${row.role === "agent"
+        ? "ml-auto max-w-[90%] bg-blue-900 text-white"
+        : row.role === "user"
+          ? "mr-auto max-w-[90%] border border-slate-200 bg-white text-slate-800"
+          : "mr-auto max-w-[90%] border border-blue-200 bg-blue-50 text-blue-900"
+        }`;
       item.textContent = row.text;
       detailTranscript.appendChild(item);
     });
@@ -961,7 +968,7 @@ function renderAgentPanel() {
     board.appendChild(empty);
   } else {
     const sortOrder = sortSelect ? sortSelect.value : "desc";
-    
+
     openTickets.sort((a, b) => {
       const weightA = getSeverityWeight(a.nivel_gravedad);
       const weightB = getSeverityWeight(b.nivel_gravedad);

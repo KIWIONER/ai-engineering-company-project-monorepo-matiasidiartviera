@@ -1,295 +1,228 @@
-<<<<<<< Updated upstream
-# Hito — Flujo Agéntico de RFPs: Aprobación y Cierre (Parte 3 de 3)
+# Entrega final — Vídeo del proyecto final: pitch de IA en 5 minutos
 
-Antes de empezar: Lee tu [company-BRIEFING.md](https://github.com/4GeeksAcademy/ai-engineering-syllabus/tree/main/content/contexts/09-agentic-workflows) antes de escribir cualquier línea de código — allí están quién aprueba cada departamento (y cualquier aprobador extra que tu empresa exija), las reglas de arbitraje ante conflictos y el formato del documento final. No inventes una escalera jerárquica multi-nivel salvo que tu BRIEFING lo diga (p. ej. umbral de CEO); en la mayoría de empresas el sign-off es el responsable nombrado de cada departamento activo.
-=======
-# Prácticas Seguras en la Integración de IA en Sistemas
+By [@marcogonzalo](https://github.com/marcogonzalo) and [other contributors](https://github.com/4GeeksAcademy/ai-engineering-company-project-monorepo/graphs/contributors) at [4Geeks Academy](https://4geeks.com/)
 
-Antes de empezar: Lee tu [empresa-BRIEFING.md](https://github.com/4GeeksAcademy/ai-engineering-syllabus/tree/main/content/contexts/cybersecurity-analysis) antes de escribir código — define el marco regulatorio, los datos de la compañía y las restricciones específicas de tu implementación.
->>>>>>> Stashed changes
+[build by developers](https://4geeks.com/) · [4Geeks Academy](https://x.com/4geeksacademy)
+
+These instructions are [available in English](https://learn.4geeks.com/es/main-cohort/spain-aie-pt-3/syllabus/ai-engineering-project-delivery/project/README.md).
+
+> **Antes de empezar:** Lee tu [company-BRIEFING.md](https://github.com/4GeeksAcademy/ai-engineering-syllabus/tree/main/content/contexts) y confirma que el sistema que construiste arranca de verdad. Este vídeo es el cierre de ese trabajo.
+
+Este proyecto es un reflejo de las habilidades, creatividad y mentalidad de resolución de problemas que desarrollaste a lo largo del programa. 😀 Disfrútalo y siéntete orgulloso de lo que lograste construir.
+
+---
 
 ## 🎯 Tu reto
-📌 Estás construyendo sobre tu copia del [monorepo](https://github.com/4GeeksAcademy/ai-engineering-company-project-monorepo) de la empresa seleccionada al inicio del curso — no en un repositorio nuevo.
 
-<<<<<<< Updated upstream
-En la Parte 2 cada departamento ya genera y autoevalúa su sección de la propuesta económica dentro del mismo ticket abierto en la Parte 1. Falta lo más delicado: que un humano de cada departamento dé el visto bueno antes de que el documento final salga hacia el cliente.
+> 📌 Estás construyendo sobre tu copia del [monorepo](https://github.com/4GeeksAcademy/ai-engineering-company-project-monorepo) de la empresa seleccionada al inicio del curso — no en un repositorio nuevo.
 
-### Ticket — Aprobación humana y cierre del documento
-**Contexto:** Ya generamos y autoevaluamos cada sección de la propuesta, pero nadie va a firmar una propuesta económica sin que un humano de cada departamento le dé el visto bueno. Esta es la última pieza del flujo que empezamos en la Parte 1 — y tiene que sentirse como una sola experiencia, no como tres proyectos pegados con cinta.
+Enhorabuena — llegaste a la etapa final del programa de Ingeniería de IA. En este proyecto grabas un vídeo de presentación de 5 minutos que muestra la solución de IA que construiste, el problema que resuelve y las decisiones de ingeniería detrás. Te presentas a cámara, usando grabaciones de pantalla, demos y visuales siempre que ayuden a explicar el trabajo.
 
-**Qué necesito que construyas:**
-1. Antes de dar por aprobada la sección de un departamento, el flujo debe pasar por un punto de aprobación humana real — un human-in-the-loop, no solo un evaluador automático más.
-2. El flujo debe detenerse justo antes de esa acción irreversible, guardar el estado con un checkpointer, y poder reanudarse exactamente donde quedó cuando llegue la aprobación — no reiniciar desde cero.
-3. Esa pausa debe afectar solo la rama del departamento que está esperando aprobación; los demás departamentos que ya tengan su sección lista deben poder seguir avanzando en paralelo, no bloquearse entre sí.
-4. Define un límite de iteraciones y un nodo de arbitraje explícito para los desacuerdos entre departamentos. Conéctalo a los triggers de conflicto y al árbitro fijo de tu BRIEFING (reglas o un humano nombrado — no un LLM “votando” entre agentes).
-5. Cuando todos los departamentos den su sign-off, el documento final debe generarse solo, consolidando las secciones aprobadas.
-6. Quiero poder ver, para cualquier ejecución, qué agente hizo qué y en qué orden, porque cuando algo salga mal en producción no vamos a tener tiempo de adivinar.
+El vídeo te sirve de dos maneras:
 
-Cuando termines, corre el flujo completo de principio a fin — desde que se sube la RFP en la Parte 1 hasta que se genera el documento final aquí — y revisa que se sienta como un solo proceso: sin saltos de estado raros, sin mensajes que no coincidan entre partes, sin pasos que se rompan en la transición de una parte a otra.
+- **Preparación profesional.** Explicar un proyecto técnico con claridad, a cámara, con límite de tiempo, es exactamente lo que pasa en entrevistas técnicas, revisiones de portfolio y conversaciones con empleadores. Este vídeo es un ensayo de todo eso.
+- **Pieza de portfolio.** Cuando termines, tendrás una demo pulida y compartible de tu trabajo — enlázala en LinkedIn, inclúyela en candidaturas o envíasela a recruiters. Un pitch grabado de 5 minutos es una pregunta de entrevista ya respondida.
 
-**Acceptance criteria:** Una RFP puede recorrer las tres partes de punta a punta, pausarse para aprobación humana por departamento sin bloquear a los demás, y terminar en un documento final generado automáticamente, con trazabilidad completa de cada paso.
-— *Tu tech lead*
+Vídeos seleccionados (o fragmentos) pueden aparecer en público por 4Geeks — web, redes y materiales para futuros estudiantes — como showcases de proyectos e historias de egresados. Al entregar el vídeo te pedirán firmar una cesión de imagen breve. Si prefieres que el vídeo quede privado para tu cohorte, dímelo a tu instructor — no afecta tu nota ni la graduación.
+
+Esto no es un recorrido del temario. No narres semanas ni tickets. Vende el producto. Un hiring manager inteligente que no es ingeniero tiene que entender el valor en una sola sentada.
 
 ---
 
-## 📚 Conocimiento complementario: cuándo interrumpir y cuándo poner un guardrail
-No todo control debe pausar el flujo para un humano. Los guardrails (validaciones automáticas de esquema, tipo o negocio) deben resolver solos los casos claros; reserva las interrupciones (interrupt) para decisiones que de verdad requieren juicio humano, como aprobar una propuesta económica antes de enviarla a un cliente. Y cuando interrumpas, hazlo de forma acotada: la interrupción debe pausar únicamente la rama del grafo que depende de esa aprobación (la sección de ese departamento y lo que dependa de ella), no el flujo completo — un departamento esperando el visto bueno de su gerente no debería frenar a los demás que ya están listos para avanzar.
+## Brief — Handoff final de Talent y el equipo académico
 
-### Estados del ticket para esta parte (misma fila — nombres del BRIEFING):
-El ciclo completo está en el BRIEFING; aquí solo necesitas:
+Necesitamos una demo lista para cliente del sistema, no una presentación de estudiante sobre el curso.
 
-| Estado | Rol | Cuándo |
-| :--- | :--- | :--- |
-| `en_evaluación` / `needs_human_review` | Entrada Parte 2 | El ticket llega con borradores + EvaluationResult (incl. secciones al tope) |
-| `esperando_aprobación` | Parte 3 escribe | Pausa humana mientras alguna aprobación de departamento esté pendiente |
-| `terminado` | Parte 3 escribe | Documento final guardado y accesible |
+- Abre con el problema o el resultado en una frase — no con tu nombre. Después preséntate, el nombre del proyecto, el proceso que automatizaste y una línea de qué construiste.
+- Lleva a un hiring manager por el flujo en vivo. Haz zoom en lo que importa. Habla como ingeniero: nombra un problema duro, el trade-off que elegiste y por qué. *“Tuve que subir la precisión del retrieval, así que probé tres modelos de embeddings y me pasé a X”* gana a *“aprendí cómo funcionan los embeddings”*.
+- Cierra a cámara con las tres preguntas de Q&A exactamente como están escritas. Frases completas que incluyan la pregunta. Dos segundos enteros de silencio antes y después de cada respuesta — edición necesita un corte limpio.
 
-*No inventes estados huérfanos; conserva valores previos de Parte 1/2 en la misma fila cuando no estés en transición.*
+**Criterios de aceptación:** ~5 minutos, horizontal, audible, demo de tu sistema de empresa, las cinco secciones presentes, Q&A usable como clips independientes, archivos nombrados y empaquetados como se indica, entregados como enlace de carpeta permanente de Google Drive, Microsoft OneDrive o similar.
+
+— *Head of Talent, con sign-off de tu tech lead*
 
 ---
 
-## 🗺️ Referencia visual: tickets de aprobación y síntesis del documento final
-Cuando los tickets de asignación por departamento de la Parte 2 están totalmente aprobados, un ultimate document synthesizer compila el documento final acordado y lo entrega a Ventas — las ramas por departamento aprueban de forma independiente y luego convergen:
+Antes de grabar, sigue la **Lista de calidad de grabación** en *Qué debes hacer*. Luz, audio y encuadre deciden si el pitch se ve profesional.
 
-```mermaid
-flowchart LR
-    %% Entrada Estructurada
-    subgraph Input ["Entrada"]
-        WS["DEFINED WORKSTREAM<br/>STRUCTURE & META-INFO"]
-    end
+### Consejos de presentación
 
-    %% Orquestador de Asignación
-    AO["ASSIGNMENT ORCHESTRATOR<br/><i>(Orchestrator)</i>"]
-    WS --> AO
+- Habla natural — no leas palabra por palabra
+- Practica en voz alta al menos dos veces antes de grabar
+- Céntrate en la historia detrás de tu proyecto
+- Explica los conceptos con claridad, incluso para alguien que no es técnico
+- Muestra tu personalidad y tu pasión por lo que construiste
+- No tiene que ser perfecto — tiene que ser tú, explicando trabajo real con claridad
 
-    %% Departamentos y Tareas Asignadas
-    subgraph Departments ["Departamentos y Tareas"]
-        direction TB
+El objetivo no es solo mostrar lo que creaste, sino demostrar que sabes comunicar el valor de una solución de IA — la skill que te contrata.
 
-        subgraph DeptSales ["DEPARTMENT: SALES"]
-            direction TB
-            S1["☑ Value Proposition Definition"]
-            S2["☑ Pricing & Commercial Terms"]
-            S3["☑ Client Relationship Strategy"]
-            S4["☑ Comms & Sales"]
-        end
-
-        subgraph DeptLegal ["DEPARTMENT: LEGAL & COMPLIANCE"]
-            direction TB
-            L1["☑ Terms & Conditions Review"]
-            L2["☑ Regulatory Alignment"]
-            L3["☐ Contract Generation"]
-            L4["☐ ..."]
-        end
-
-        subgraph DeptOps ["DEPARTMENT: OPERATIONS & DELIVERY"]
-            direction TB
-            O1["☑ Resource Allocation"]
-            O2["☑ Timeline & SLA Definition"]
-            O3["☐ Timeline Allocation"]
-            O4["☐ Contract Operations"]
-            O5["☐ Solution Design Validation"]
-        end
-    end
-
-    AO --> DeptSales
-    AO --> DeptLegal
-    AO --> DeptOps
-
-    %% Tickets de Asignación y Aprobación Humana
-    subgraph ApprovalTickets ["Department-specific assignment and approval tickets"]
-        direction TB
-
-        subgraph TicketSales ["SALES ASSIGNMENT TICKET: For Approval"]
-            direction TB
-            TS_Dept["Department: Sales"]
-            TS_Content["Assigned Content: [Brief summary of tasks]"]
-            TS_Status["APPROVAL STATUS:<br/><b>[X] Approved</b>  [ ] Rejected"]
-        end
-
-        subgraph TicketLegal ["LEGAL & COMPLIANCE ASSIGNMENT TICKET: For Approval"]
-            direction TB
-            TL_Dept["Department: Legal"]
-            TL_Content["Assigned Content: [Brief tasks]"]
-            TL_Status["APPROVAL STATUS:<br/><b>[X] Approved</b>  [ ] Rejected"]
-        end
-
-        subgraph TicketOps ["OPERATIONS & DELIVERY ASSIGNMENT TICKET: For Approval"]
-            direction TB
-            TO_Dept["Department: Operations & Delivery"]
-            TO_Content["Assigned Content: [Brief summary of tasks]"]
-            TO_Status["APPROVAL STATUS:<br/><b>[X] Approved</b>  [ ] Rejected"]
-        end
-    end
-
-    DeptSales --> TicketSales
-    DeptLegal --> TicketLegal
-    DeptOps --> TicketOps
-
-    %% Sintetizador Final
-    UDS["ULTIMATE DOCUMENT SYNTHESIZER<br/><i>(Final Synthesizer)</i><br/><small>Once all department assignment tickets<br/>are fully approved [X], the Ultimate<br/>Document Synthesizer compiles<br/>the final agreed-upon document</small>"]
-
-    TicketSales --> UDS
-    TicketLegal --> UDS
-    TicketOps --> UDS
-
-    %% Documento Final Acordado
-    DOC["FINAL AGREED-UPON<br/>DOCUMENT<br/><i>(Propuesta Económica Final)</i>"]
-    UDS --> DOC
-
-    %% Destinatario Final
-    RECIPIENT["SALES TEAM<br/><i>(Recipient)</i>"]
-    DOC --> RECIPIENT
-```
-=======
-Ya construiste agentes que clasifican, responden y escalan solicitudes; les diste memoria; los conectaste a herramientas externas mediante MCP; y expusiste actualizaciones en tiempo real al dashboard. Todo eso funciona — pero nadie ha verificado todavía si es seguro correrlo en producción. Tu líder de compliance ha abierto un ticket pidiendo una auditoría formal antes de que el sistema siga creciendo.
-
-El brief es directo: no se trata solo de "que funcione", sino de demostrar que cada componente que toca un modelo de lenguaje — endpoints, agentes, integraciones con terceros — sigue principios de seguridad por diseño y puede sostenerse frente a un marco de referencia reconocido. Tu tech lead fue igual de específico en el handoff: la entrega no es únicamente un informe, es también la corrección de al menos las brechas más críticas que ese informe identifique.
-
-> **De:** Responsable de Compliance **Para:** Equipo de Ingeniería de IA  
-> **Contexto:** Nuestros sistemas de IA han crecido rápido — agentes, RAG, MCP, workflows con aprobación humana — pero nunca hicimos una revisión de seguridad formal de conjunto. Antes de seguir escalando, necesitamos saber dónde estamos parados.  
-> **Qué necesito:** Un inventario de todos los sistemas de IA de la compañía, un informe estructurado según el checklist de NIST (Govern, Identify, Protect, Detect, Respond, Recover) con una ruta de mejoras priorizada, y la implementación de las protecciones más urgentes — especialmente frente a prompt injection y manejo de secretos.  
-> **Acceptance criteria:** El informe cubre las seis funciones de NIST con al menos una acción concreta por función; el inventario de sistemas de IA está completo y con responsable asignado por componente; las protecciones implementadas se pueden demostrar con un caso de prueba reproducible.
+> 🔀 PR aprobado → haz merge a `main`. Si no, la funcionalidad no se despliega y tu siguiente rama parte de código desactualizado, lo que acaba en conflictos de merge.
 
 ---
 
-### 📎 Conocimiento complementario: el framework NIST
-NIST organiza la gestión de ciberseguridad en seis funciones: **Govern** (política y responsabilidades), **Identify** (inventario y evaluación de riesgo), **Protect** (controles preventivos), **Detect** (monitoreo y alertas), **Respond** (plan de incidentes) y **Recover** (restauración de servicio). No necesitas implementar las seis a nivel enterprise — necesitas mapear tu sistema actual contra cada función y priorizar lo que falta. Es la misma lógica de un checklist de calidad, aplicada a seguridad.
->>>>>>> Stashed changes
+## 🌱 Cómo iniciar el proyecto
+
+1. Grabas el sistema que ya vive en el monorepo de tu empresa. No clones una plantilla nueva.
+2. Confirma que la aplicación que vas a grabar está en marcha (local o desplegada). Arranca la demo en frío una vez antes de grabar para no depurar a cámara.
+3. Esboza las cinco secciones con tiempos. Practica la charla completa en voz alta al menos dos veces.
+4. Graba en horizontal, siguiendo la Lista de calidad de grabación en *Qué debes hacer*.
+5. Exporta el MP4, escribe el archivo de descripción de 1–2 frases y añade la cesión firmada.
+6. Sube los tres archivos a una carpeta de Google Drive, Microsoft OneDrive o similar y copia un enlace compartible permanente (ver *Cómo entregar*).
 
 ---
 
-> 🔀 **PR aprobado → haz merge a `main`.** Si no, la funcionalidad no se despliega y tu siguiente rama parte de código desactualizado, lo que acaba en conflictos de merge.
+## 💻 Qué debes hacer
+
+> ⚠️ IMPORTANTE: Los nombres de campos, entidades, KPIs y el flujo que demuestras deben coincidir con tu `BRIEFING.md`. Una demo genérica que ignore la empresa que has estado construyendo no se aceptará.
+
+### Lista de calidad de grabación
+
+- [ ] Vídeo horizontal (landscape) — nada de vídeo vertical
+- [ ] Buena luz — encara una ventana o una lámpara; no te sientes con una luz fuerte a tu espalda
+- [ ] Audio limpio — micro de auriculares; no el micro del portátil desde el otro lado de la habitación. Sitio silencioso
+- [ ] Grabaciones de pantalla a resolución completa, con zoom en las partes que importan
+- [ ] Miras a la cámara durante la introducción y durante toda la sección de Q&A (durante la demo, mirar la pantalla está bien)
+
+### Estructura del vídeo
+
+Quédate cerca de **5 minutos**. Usa esta estructura.
+
+#### 1. 🪝 Introducción — abre con un gancho (30 segundos)
+
+No empieces con tu nombre. Empieza con el problema o el resultado, en una frase — después preséntate.
+
+> *"Los restaurantes en Miami pierden unas 4 horas a la semana contestando las mismas preguntas de WhatsApp. Soy Ana, y construí un agente de IA que las responde solo."*
+
+Después cubre, breve:
+
+- Tu nombre (y background, si es relevante)
+- El nombre de tu proyecto
+- El negocio o proceso que automatizaste
+- Un resumen de una línea de lo que construiste
+
+- [ ] La primera frase es el problema o el resultado — no tu nombre
+- [ ] Después cubres tu nombre (y background si es relevante), el nombre del proyecto, el negocio o proceso que automatizaste y un resumen de una línea de lo que construiste
+
+#### 2. 🔥 El problema y la oportunidad (45 segundos – 1 minuto)
+
+Explica el problema que aborda tu solución de IA:
+
+- ¿Qué reto o ineficiencia identificaste?
+- ¿Quién vive este problema?
+- ¿Por qué resolverlo tiene valor?
+
+- [ ] Nombras el reto o la ineficiencia, quién la vive y por qué resolverla tiene valor
+
+#### 3. 🤖 Tu solución de IA (2 minutos)
+
+Este es el núcleo de la presentación. Explica:
+
+- ¿Qué construiste?
+- ¿Cómo funciona?
+- ¿Qué tecnologías, tools o conceptos de IA usaste?
+- ¿Qué hace útil tu solución?
+
+Incluye una demostración:
+
+- Muestra la aplicación funcionando
+- Recorre el flujo de trabajo
+- Explica la experiencia de usuario
+
+Céntrate en comunicar el valor, no solo el detalle técnico. Imagina que quien mira es un hiring manager inteligente que no es ingeniero.
+
+- [ ] Explicas qué construiste, cómo funciona, qué tecnologías / tools / conceptos de IA usaste y qué hace útil la solución — en un lenguaje que un hiring manager no ingeniero pueda seguir
+- [ ] Incluyes una demostración: la aplicación funcionando, el flujo y la experiencia de usuario (no solo diapositivas de arquitectura)
+
+#### 4. 👷 Decisiones de ingeniería y retos (45 segundos)
+
+Todo proyecto real tiene trade-offs y obstáculos. Muestra cómo piensas como ingeniero:
+
+- ¿Cuál fue el problema técnico más duro que te encontraste — y cómo lo resolviste?
+- ¿Qué trade-off o decisión de diseño tomaste, y por qué? (p. ej. *"elegí X en vez de Y porque..."*)
+- ¿De qué estás más orgulloso en cómo lo construiste?
+
+Habla como ingeniero, no como estudiante. En vez de *"aprendí cómo funcionan los embeddings"*, di *"tuve que subir la precisión del retrieval, así que probé tres modelos de embeddings y me pasé a X"*. Lo primero suena a deberes; lo segundo suena a una decisión de hiring.
+
+- [ ] Nombras el problema técnico más duro que te encontraste y cómo lo resolviste
+- [ ] Enuncias un trade-off o decisión de diseño con la forma *"elegí X en vez de Y porque..."*
+- [ ] Dices de qué estás más orgulloso en cómo lo construiste — como decisión de ingeniería, no como reflexión del curso
+
+#### 5. 🗣️ Tu historia 4Geeks — cierre Q&A (30–45 segundos)
+
+Cierra el vídeo respondiendo las tres preguntas de abajo, hablando directo a la cámara. Respóndelas exactamente como están escritas — esta sección puede editarse en vídeos tipo Q&A junto a las respuestas de tus compañeros, así que la consistencia importa.
+
+Reglas de grabación de esta sección:
+
+1. Responde en frases completas que incluyan la pregunta. La respuesta tiene que entenderse sola.
+   - ❌ *"El tiempo, supongo."*
+   - ✅ *"Lo que estuvo a punto de detenerme fue mi trabajo a tiempo completo: no creía que me iban a alcanzar las horas."*
+2. Pausa **2 segundos enteros** antes y después de cada respuesta. Eso da a edición un punto de corte limpio.
+3. Mira directamente al objetivo durante toda esta sección.
+
+Las preguntas (responde las tres):
+
+1. ¿Qué te hizo decidirte a estudiar Ingeniería de IA — y qué estuvo a punto de detenerte?
+2. ¿Hubo un momento, un proyecto o una persona durante el programa en el que todo encajó de verdad?
+3. ¿Qué le dirías a alguien que está indeciso sobre unirse a 4Geeks?
+
+- [ ] Respondes las tres preguntas exactamente como están escritas, en frases completas que incluyen la pregunta
+- [ ] Pausas 2 segundos enteros antes y después de cada respuesta
+- [ ] Miras directamente al objetivo durante toda esta sección
 
 ---
 
-## 🌱 Cómo Empezar el Proyecto
-<<<<<<< Updated upstream
+## ✅ Qué vamos a evaluar
 
-Continúa sobre tu rama del Hito en el fork del monorepo de tu empresa, a partir de donde entregaste la Parte 2. Si todavía no tienes tu fork, créalo desde el monorepo base.
+- [ ] El vídeo dura aproximadamente 5 minutos, es horizontal, y se ve y se oye a quien presenta
+- [ ] El gancho de apertura es un problema o un resultado, no una intro que empieza por el nombre
+- [ ] El problema, a quién afecta y por qué importa quedan dichos antes de la demo
+- [ ] La demo en vivo muestra el flujo *de esta empresa*, no una app genérica sin relación
+- [ ] Las tecnologías de IA se nombran al servicio del valor, no como un listado de tools
+- [ ] Hay al menos un trade-off real de ingeniería (*"X en vez de Y porque..."*)
+- [ ] El Q&A incluye las tres preguntas, en frases completas que incluyen la pregunta, con pausas usables, mirando a cámara
+- [ ] El archivo es MP4, 1080p si es posible, con nombre `FirstnameLastname-ProjectName.mp4`
+- [ ] Está el archivo de descripción escrita de 1–2 frases
+- [ ] Está la cesión de imagen firmada (o un opt-out explícito solo para la cohorte)
+- [ ] La entrega es un enlace **permanente** de Google Drive, Microsoft OneDrive o similar que abre la carpeta y todos los archivos requeridos sin un muro de "pedir acceso" para el instructor
 
-1. Crea la rama `feature/rfp-approval-completion` a partir de tu rama de la Parte 2.
-2. Configura el checkpointer que corresponda a tu entorno (SQLite o Postgres — evita el checkpointer en memoria salvo en desarrollo local).
-3. Instala cualquier dependencia nueva con `uv add`.
-4. Revisa tu `company-BRIEFING.md` para conocer los aprobadores por departamento, los triggers de conflicto / árbitro fijo, y el formato del documento final.
-=======
-1. Haz un `git pull` de tu fork del monorepo y crea una rama nueva para este trabajo: `git switch -c feature/nist-security-practices`.
-2. Lee tu `empresa-BRIEFING.md` para identificar el marco regulatorio aplicable a tu compañía y los sistemas de IA que ya construiste en milestones anteriores.
-3. Revisa `.env.example` y confirma cómo se gestionan actualmente tus credenciales y API keys.
-4. Antes de tocar código, dibuja o lista (en el README de tu propio informe) todos los puntos donde un modelo de lenguaje recibe input externo — de un usuario, de un documento en tu base de conocimiento semántica, o de una herramienta MCP.
->>>>>>> Stashed changes
-
----
-
-## 💻 Lo Que Debes Hacer
-
-<<<<<<< Updated upstream
-### Aprobación humana por departamento
-- [ ] Implementa un punto de interrupción (`interrupt`) antes de dar por aprobada la sección de cada departamento.
-- [ ] La interrupción debe pausar únicamente la rama del grafo correspondiente a ese departamento, sin bloquear el avance de los departamentos que ya están listos.
-- [ ] Persiste el estado del flujo con un checkpointer antes de cada interrupción, para que la ejecución sea reanudable.
-- [ ] Implementa el `resume` como un punto de entrada explícito del grafo — no como un reinicio del flujo completo.
-- [ ] Valida la respuesta humana al reanudar (aprobar, rechazar o solicitar cambios) antes de dejarla entrar de nuevo al grafo.
-- [ ] Extiende la interfaz de ticket construida en la Parte 1 (`uis/backoffice`) para que cada departamento pueda registrar su aprobación o rechazo.
-
-### Guardrails y control de flujo
-- [ ] Define un límite máximo de iteraciones en cualquier ciclo restante entre departamentos.
-- [ ] Implementa un nodo de arbitraje explícito que dispare ante los triggers de conflicto de tu BRIEFING y resuelva con el árbitro fijo allí (humano nombrado o regla determinista — no freestyle de LLM entre agentes).
-- [ ] Registra en el estado, para cada ejecución de nodo, el agente, el input, el output y el timestamp (trazabilidad).
-
-### Identidad del checkpointer
-- [ ] Haz namespacing del `thread_id` de cada ejecución del grafo por `ticket_id` (y por departamento si checkpointeas ramas por separado), p. ej. `rfp-{ticket_id}` o `rfp-{ticket_id}:{department}` — tickets concurrentes no deben compartir checkpoint.
-
-### Cierre del documento
-- [ ] Cuando todos los departamentos dan su aprobación, genera el documento final consolidando las secciones aprobadas.
-- [ ] Mientras alguna aprobación de departamento esté pendiente, pon el ticket en `esperando_aprobación`; cuando el documento final esté guardado, ponlo en `terminado` y déjalo accesible.
-
-### Revisión de extremo a extremo
-- [ ] Corre al menos una RFP de prueba a través de las tres partes completas (recepción → generación → aprobación y cierre) y confirma que los estados del ticket, los mensajes y los datos se mantengan consistentes de principio a fin.
-- [ ] Entrega una ruta E2E reproducible: fixture + script o test de integración que ejecute la Parte 3 con aprobaciones simuladas (`resume` programático / equivalente) — la revisión no debe depender solo de clicks irreproducibles en la UI.
-- [ ] Corrige cualquier salto, mensaje inconsistente o dato que se pierda en la transición entre partes.
-
-> ⚠️ **IMPORTANTE:** Los aprobadores por departamento, los triggers/árbitro de arbitraje y el formato del documento final deben coincidir con tu `company-BRIEFING.md`. Una implementación genérica que ignore el contexto no será aceptada.
-
-### Pruebas
-- [ ] Incluye pruebas unitarias en `tests/pipelines/` que cubran: interrupción y reanudación exitosa, límite de iteraciones alcanzado, y arbitraje ante desacuerdo.
-- [ ] Incluye un test (o aserción sobre el trace) que apruebe el departamento B mientras el departamento A sigue interrumpido — demuestra ramas paralelas, no paralelismo fingido en serie.
-- [ ] Incluye un test de integración / E2E o script con fixtures y resumes humanos simulados en el camino de la Parte 3 (idealmente Partes 1→3 con estado sembrado).
+> **Nota:** No se exige edición cinematográfica, música ni motion graphics. La claridad de la historia y una demo que funciona ganan al barniz.
 
 ---
 
-## 🧭 Preguntas de Diseño
-- **¿Qué pasa si un departamento rechaza su sección después de la interrupción?** ¿El flujo vuelve al generador de la Parte 2 o requiere una nueva ejecución?
-- **¿Qué información mínima necesita ver un humano en el punto de aprobación para decidir con confianza, sin tener que releer todo el documento?**
-- **¿Cómo detectas los triggers de conflicto del BRIEFING en estado estructurado (no solo texto libre), para que el nodo de arbitraje sea real y no decorativo?**
+## 📦 Cómo entregar
+
+**Fecha:** la fija tu instructor — en general **una semana antes del Graduation Day**.
+
+La entrega es un **enlace de carpeta permanente** de **Google Drive, Microsoft OneDrive** u otro host similar. Los vídeos del capstone suelen superar el límite de tamaño de GitHub — **no** entregues el MP4 por GitHub, un PR ni un adjunto de email. **No** uses enlaces temporales o con fecha de caducidad.
+
+### Archivos requeridos
+
+Pon **todos** estos archivos en **una** carpeta de Google Drive, Microsoft OneDrive o similar:
+
+| Archivo | Especificación |
+| :--- | :--- |
+| `FirstnameLastname-ProjectName.mp4` | **MP4** preferido, **1080p** si es posible, **~5 minutos**, horizontal. Sin espacios en el basename si la plataforma los rompe. |
+| `FirstnameLastname-ProjectName-description.txt` | Descripción escrita de **1–2 frases** (texto plano o `.md`). |
+| `FirstnameLastname-media-release.pdf` | Cesión de imagen **firmada** (PDF o `.jpg` / `.png`). Opt-out de aparecer en público: sube el formulario con el opt-out marcado, o un `FirstnameLastname-media-release.txt` de una línea que diga que el vídeo queda solo para la cohorte. Optar por no aparecer **no** afecta la nota. |
+
+- [ ] La carpeta tiene los tres archivos de arriba, con los nombres exactos
+- [ ] Carpeta compartida para que **cualquiera con el enlace pueda ver** (o explícitamente con el email de tu instructor)
+- [ ] ⚠️ Obtienes la URL desde **Compartir → Copiar enlace** (no desde la barra de dirección del navegador)
+- [ ] ⚠️ El enlace es **permanente** (sin caducidad / "acceso temporal") — los enlaces temporales fallan la revisión cuando mueren
+- [ ] El enlace abre en una ventana privada o sin tu sesión
+- [ ] Entregas **esa URL de carpeta** en el campo de la assignment del LMS que nombre tu instructor.
 
 ---
 
-## ✅ Lo Que Evaluaremos
-- [ ] El flujo se pausa correctamente antes de la aprobación de cada departamento y persiste su estado.
-- [ ] La pausa afecta solo la rama del departamento correspondiente — los demás pueden seguir sin bloquearse (probado con test/trace: aprobar B mientras A sigue interrumpido).
-- [ ] La ejecución se reanuda exactamente desde el punto de interrupción, sin reiniciar el flujo completo.
-- [ ] El `thread_id` está namespaced por ticket (y departamento si aplica); ejecuciones concurrentes no comparten checkpoint.
-- [ ] Existe un límite de iteraciones aplicado y verificable en el código, no solo mencionado.
-- [ ] El nodo de arbitraje dispara ante los triggers de conflicto del BRIEFING y resuelve con el árbitro fijo del BRIEFING (no freestyle de LLM).
-- [ ] Cada ejecución de nodo queda registrada con agente, input, output y timestamp.
-- [ ] El documento final se genera automáticamente solo cuando todos los departamentos han dado su aprobación.
-- [ ] El ticket usa `esperando_aprobación` mientras el HITL esté pendiente y `terminado` cuando el documento final sea accesible.
-- [ ] Existe una ruta E2E/fixture reproducible (script o test de integración con aprobaciones simuladas), no solo una demo manual en UI.
-- [ ] Una RFP de prueba puede recorrerse de principio a fin (Parte 1 a Parte 3) sin saltos de estado ni inconsistencias visibles entre partes.
-- [ ] Existen pruebas unitarias para la interrupción/reanudación, el límite de iteraciones, el arbitraje y la aprobación en paralelo bajo interrupt.
-=======
-### Inventario y gobierno
-- [ ] Documenta un inventario completo de los sistemas de IA de la compañía construidos hasta ahora (agentes, RAG, MCP, workflows), con responsable asignado por componente.
-- [ ] Identifica, para cada componente, quién es responsable del control cuando el modelo o la herramienta la provee un tercero.
+## 🎉 Graduation Day — GeekTalk
 
-> ⚠️ **IMPORTANTE:** El marco regulatorio aplicable (qué normativa rige, qué plazos de notificación aplican, qué datos están restringidos) depende de tu `BRIEFING.md`. Un informe genérico que ignore el contexto de tu compañía no será aceptado.
+En la clase final celebramos viendo juntos los vídeos de proyecto. Tendrás la oportunidad de:
 
-### Seguridad por diseño (backend y agentes)
-- [ ] Verifica y corrige el manejo de credenciales: ninguna API key o secreto debe estar hardcodeado en el código; todo debe venir de variables de entorno o un vault.
-- [ ] Implementa validación y sanitización explícita de cualquier input de usuario antes de que llegue al modelo.
-- [ ] Separa claramente las instrucciones de sistema del contenido del usuario en tus prompts, de forma que el contenido de usuario nunca pueda sobrescribir las instrucciones.
-- [ ] Si algún agente lee contenido externo (documentos de tu base de conocimiento, resultados de herramientas MCP), documenta y mitiga el riesgo de prompt injection indirecta.
-- [ ] Si algún componente genera código, SQL o llamadas a herramientas, agrega una capa de validación de ese output antes de ejecutarlo.
-- [ ] Implementa rate limiting sobre al menos un endpoint que dispare llamadas a un modelo, para evitar loops de costo descontrolado.
-- [ ] Agrega logging y trazabilidad de qué acción tomó cada agente y por qué, para al menos un flujo agentic existente.
-- [ ] Confirma que las acciones irreversibles (borrar datos, enviar comunicaciones, aprobar procesos) requieran confirmación humana explícita.
+- Presentar tu trabajo
+- Preguntar y dar feedback a tus compañeros
+- Celebrar el cierre del programa
+- Escuchar a invitados e profesionales del sector
 
-> ⚠️ **IMPORTANTE:** Los valores específicos de tu compañía — qué se considera una acción irreversible, qué datos son sensibles, qué SLA de respuesta aplica ante un incidente — están definidos en tu `BRIEFING.md`.
+Este proyecto refleja las skills, la creatividad y la forma de resolver problemas que desarrollaste a lo largo del programa. Pásatelo bien, y siéntete orgulloso de lo que construiste.
 
-### Informe NIST
-- [ ] Redacta el informe cubriendo las seis funciones de NIST (Govern, Identify, Protect, Detect, Respond, Recover), con al menos una acción concreta y priorizada por función.
-- [ ] Para cada brecha identificada que no llegaste a corregir en este ciclo, documenta el riesgo y la mitigación propuesta.
-
----
-
-## ✅ Qué Vamos a Evaluar
-- [ ] El inventario de sistemas de IA lista cada componente construido hasta ahora, con responsable asignado.
-- [ ] No hay API keys ni credenciales hardcodeadas en el código; todas provienen de variables de entorno o vault.
-- [ ] Existe al menos un caso de prueba reproducible que demuestra un intento de prompt injection siendo bloqueado o neutralizado.
-- [ ] Al menos un endpoint que invoca un modelo tiene rate limiting implementado y verificable.
-- [ ] Existe logging verificable de las decisiones y acciones de al menos un agente.
-- [ ] Las acciones irreversibles identificadas requieren confirmación humana antes de ejecutarse.
-- [ ] El informe NIST cubre las seis funciones con al menos una acción concreta por función.
-- [ ] El informe hace referencia explícita al marco regulatorio de tu `BRIEFING.md`, no a normativa genérica.
->>>>>>> Stashed changes
-
----
-
-## 📦 Cómo Entregar
-<<<<<<< Updated upstream
-Esta es la Parte 3 de 3 del Hito. Entrégala con su propio Pull Request.
-
-1. Haz commit y push de tu rama `feature/rfp-approval-completion`.
-2. Abre un Pull Request describiendo qué implementaste y cómo probarlo.
-3. Incluye en la descripción del PR un ejemplo completo: RFP de entrada, aprobación simulada por cada departamento, y el documento final generado — y enlaza el script/test de integración reproducible que ejecuta esas aprobaciones simuladas.
-4. Solicita revisión a tu tech lead.
-
-
-
-=======
-1. Haz commit y push de tu rama.
-2. Abre un Pull Request hacia tu propio fork del monorepo, incluyendo el informe NIST como archivo markdown dentro de tu carpeta de entrega.
-3. En la descripción del PR, enlaza el caso de prueba de prompt injection y explica brevemente qué brechas quedaron pendientes y por qué.
-4. Solicita revisión a tu tech lead antes del sign-off final.
->>>>>>> Stashed changes
+Recuerda añadir el enlace permanente de la carpeta de Google Drive, Microsoft OneDrive o similar al README del **monorepo de tu empresa** para que potenciales contratadores puedan encontrar y ver tu vídeo desde tu repo de portfolio.
