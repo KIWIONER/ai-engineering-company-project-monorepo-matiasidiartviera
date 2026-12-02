@@ -7,6 +7,54 @@ _Base template for transversal projects in the AI Engineering Career Program —
 
 _Estas instrucciones tambien estan disponibles en [espanol](./README.es.md)._
 
+> 🎬 **Project Demo Video (5-Min Pitch — Nexova Solutions AI Platform):** [Watch on Google Drive](https://drive.google.com/drive/folders/1wBsKTrMt3_8T_aZSREE43ZVHhnoTwe30?usp=drive_link)
+
+---
+
+## 🚀 How to Run the Full Stack (Quick Start)
+
+### 1. Configure Environment Variables
+Copy `.env.example` to `.env` in the repository root and set your secrets (including a secure `SECRET_KEY` — the API blocks weak defaults on startup):
+
+```bash
+cp .env.example .env
+uv run python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+Paste the generated key into `SECRET_KEY=` in `.env`, along with `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and your LLM API key.
+
+### 2. Start All Services with Docker Compose (Recommended)
+Run a single command from the repository root to build and start **FastAPI Backend**, **Next.js Website & Backoffice**, **Redis**, **Flower**, and **Qdrant**:
+
+```bash
+docker compose up -d --build
+```
+
+Verify that all 5 containers are running:
+```bash
+docker compose ps
+```
+
+### 3. Access the Platform
+- **Corporate Website & Command Center (`uis/website`):** http://localhost:3000 (Admin Panel: http://localhost:3000/admin/panel · Scoring IA: http://localhost:3000/scoring)
+- **AI Backoffice (`uis/backoffice`):** http://localhost:3001 (RFPs: `/rfps` · Knowledge RAG: `/knowledge` · Support Chat: `/support-chat` · Reporting: `/reporting` · Inventory: `/inventory/products`)
+- **Backend API & Swagger Docs (`services/api`):** http://localhost:8080/docs
+- **Flower (Celery Monitor):** http://localhost:5555
+- **Qdrant Vector DB Dashboard:** http://localhost:6333/dashboard
+
+### 4. Optional Background Services (Async Worker, RAG Seeding & MCP)
+- **Index the Knowledge Base into Qdrant (first run):**
+  ```bash
+  uv run python -c "from data.process.rag import setup; setup()"
+  ```
+- **Start the Celery Worker (for `/reporting/trigger` async jobs):**
+  ```bash
+  uv run celery -A services.celery_app worker --loglevel=info
+  ```
+- **Start the OAuth 2.1 MCP Server:**
+  ```bash
+  uv run python -m mcps.company_tools.server
+  ```
+
 ---
 
 ## Purpose
@@ -46,16 +94,6 @@ You are building **one company** across many milestones and projects. Each top-l
 | **Documentation**   | `docs/`                           | Architecture, decisions, conventions for the whole repo          |
 
 **Rule of thumb:** if it has a UI → `uis/`. If it exposes an API or runs in the background → `services/`. If it moves or transforms data → `data/`. If an AI model does the work → `agents/` (+ `skills/` or `mcps/` as needed).
-
----
-
-## Current status of the template
-
-> 💡 This repository currently provides a **base folder structure and documentation skeleton** only. It does not include runnable apps or global scripts yet.
->
-> - `CONTEXT.md` is a placeholder and must be replaced with your assigned company context.
-> - There is no root `AGENTS.md` yet.
-> - Shared package metadata exists in `packages/shared/package.json` (`@repo/shared-types`), but no workspace runner is configured at root.
 
 ---
 
