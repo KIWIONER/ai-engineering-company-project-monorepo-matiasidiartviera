@@ -7,6 +7,8 @@ _Base template for transversal projects in the AI Engineering Career Program —
 
 _Estas instrucciones tambien estan disponibles en [espanol](./README.es.md)._
 
+> 🎬 **Project Demo Video (5-Min Pitch — Nexova Solutions AI Platform):** [Watch on Google Drive](https://drive.google.com/drive/folders/1wBsKTrMt3_8T_aZSREE43ZVHhnoTwe30?usp=drive_link)
+
 ---
 
 ## Purpose
